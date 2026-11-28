@@ -1,3 +1,6 @@
+# 0.7.0 (Nov 28, 2026)
+* App CPU and memory charts follow the cluster's Container Insights setting (`container_insights_enabled` output of `aws-ecs` 0.5.0+). With Container Insights off, the charts are rebuilt from the free `AWS/ECS` `CPUUtilization` / `MemoryUtilization` metrics and the task definition's reservation; metric ids are unchanged. Clusters without the output behave as before.
+
 # 0.6.0 (Oct 28, 2026)
 * `log_reader` and `metrics_reader` outputs are no longer sensitive (upgraded `nullstone-modules/logs/aws` to `~> 0.3.0`), so stack members below Architect can view logs and metrics.
 

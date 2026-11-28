@@ -46,6 +46,19 @@ To access through the Nullstone CLI, use `nullstone logs` CLI command. (See [`lo
 Nullstone automatically injects secrets into your ECS Service through environment variables.
 (They are stored in AWS Secrets Manager and injected by AWS during launch.)
 
+## Metrics
+
+The Nullstone metrics page charts `app/cpu` and `app/memory` for this service. Which CloudWatch metrics back those charts
+depends on the cluster's Container Insights setting, read from the cluster's `container_insights_enabled` output:
+
+- **On** (default): `ECS/ContainerInsights` `CpuReserved` / `CpuUtilized` and `MemoryReserved` / `MemoryUtilized`.
+  Billed as CloudWatch custom metrics (roughly 15 per service).
+- **Off**: the free `AWS/ECS` `CPUUtilization` / `MemoryUtilization` percentages, scaled by this task definition's `cpu`
+  and `memory` with metric math. Same series, same units, no charge. On EC2, `CPUUtilization` can exceed 100% when
+  `cpu` is a soft reservation, so utilized may chart above reserved.
+
+Clusters whose module predates the output are treated as **On**.
+
 ## Metric Alarms
 
 ### Target Group
